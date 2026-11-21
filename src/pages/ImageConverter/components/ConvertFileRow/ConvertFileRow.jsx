@@ -1,5 +1,6 @@
 import { formatSize } from '../../utils/formatSize'
 import { DeleteButton, DownloadButton, SecondaryButton } from '../../../../components/Buttons/Buttons'
+import { MAX_QUALITY, MIN_QUALITY } from '../../data/formats'
 import './ConvertFileRow.scss'
 
 function shortenFileName(name) {
@@ -11,13 +12,15 @@ function shortenFileName(name) {
   return `${baseName.slice(0, 10)}...${extension}`
 }
 
-export default function ConvertFileRow({ file, toLabel, onConvert, onDownload, onDelete }) {
+export default function ConvertFileRow({
+  file, toLabel, hasQuality, onQualityChange, onConvert, onDownload, onDelete,
+}) {
   const isConverting = file.status === 'converting'
   const isDone = file.status === 'done'
   const mobileFileName = shortenFileName(file.name)
 
   return (
-    <div className="ConvertFileRow">
+    <div className={`ConvertFileRow${!hasQuality ? ' ConvertFileRow--lossless' : ''}`}>
       <div className="ConvertFileRow__delete">
         <DeleteButton onClick={() => onDelete(file.id)} />
       </div>
@@ -53,6 +56,21 @@ export default function ConvertFileRow({ file, toLabel, onConvert, onDownload, o
           </div>
         </div>
       </div>
+
+      {hasQuality && (
+        <div className="ConvertFileRow__quality">
+          <span className="ConvertFileRow__quality-value">{file.quality}%</span>
+          <input
+            type="range"
+            className="ConvertFileRow__quality-slider"
+            min={MIN_QUALITY}
+            max={MAX_QUALITY}
+            value={file.quality}
+            onChange={event => onQualityChange(file.id, Number(event.target.value))}
+            aria-label={`Quality for ${file.name}`}
+          />
+        </div>
+      )}
 
       <div className="ConvertFileRow__status">
         <span className={`ConvertFileRow__status-badge ConvertFileRow__status-badge--${file.status}`}>

@@ -5,10 +5,15 @@
 
   &__head {
     display: grid;
-    grid-template-columns: 44px 1fr 100px 110px 44px;
+    grid-template-columns: 44px 1fr 130px 100px 110px 44px;
     background: var(--bg-sidebar);
     border-bottom: 1px solid var(--border-base);
     padding: 0 12px;
+  }
+
+  // PNG output is lossless, so the Quality column is not rendered at all.
+  &--lossless &__head {
+    grid-template-columns: 44px 1fr 100px 110px 44px;
   }
 
   &__th {
@@ -18,6 +23,10 @@
     text-transform: uppercase;
     letter-spacing: 0.07em;
     padding: 10px 6px;
+    // Row layout so the gear popover and the tooltip icon sit beside the label.
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
 
   &__footer {

@@ -1,6 +1,6 @@
 import { formatSize } from '../../utils/formatSize'
 import PixelFileRow from '../PixelFileRow/PixelFileRow'
-import SettingPopover from '../SettingPopover/SettingPopover'
+import SettingPopover from '../../../../components/SettingPopover/SettingPopover'
 import { ClearAllButton, PrimaryButton, AccentButton } from '../../../../components/Buttons/Buttons'
 import Tooltip from '../../../../components/Tooltip/Tooltip'
 import './PixelFileTable.scss'

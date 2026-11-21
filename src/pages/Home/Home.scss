@@ -21,7 +21,7 @@
     margin-bottom: 32px;
 
     // Desktop: pull out of flow, fix to right edge
-    @media (min-width: 769px) {
+    @media (min-width: 768px) {
       position: fixed;
       right: 0;
       top: 50%;
@@ -51,7 +51,7 @@
     }
 
     // Desktop: vertical tab, text bottom-to-top, icon at bottom
-    @media (min-width: 769px) {
+    @media (min-width: 768px) {
       border-radius: 0 6px 6px 0;
       padding: 14px 9px;
       writing-mode: vertical-rl;
@@ -92,7 +92,7 @@
     left: calc(100% + 10px);
 
     // Desktop: appears to the left of the fixed tab
-    @media (min-width: 769px) {
+    @media (min-width: 768px) {
       left: auto;
       right: calc(100% + 10px);
 
@@ -312,55 +312,19 @@
       color: var(--text-primary);
     }
   }
+}
 
-  // ── Categories ───────────────────────────────────────────────
-
-  &__categories {
-    margin-bottom: 48px;
+// Referenced by &__bookmark-hint. Declared at root level so the dependency is
+// findable from the animation property — a @keyframes nested in .Home would be
+// hoisted to the root by the compiler anyway.
+@keyframes bookmark-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.96);
   }
 
-  &__categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-
-  &__category-card {
-    background: var(--bg-sidebar);
-    border: 1px solid var(--border-base);
-    border-radius: var(--radius-lg);
-    padding: 20px 24px;
-
-    &--soon {
-      opacity: 0.6;
-    }
-  }
-
-  &__category-title {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  &__category-desc {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-  }
-
-  &__coming-soon {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--text-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: var(--bg-card);
-    border: 1px solid var(--border-base);
-    border-radius: 4px;
-    padding: 2px 6px;
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
   }
 }

@@ -1,11 +1,16 @@
 .ConvertFileRow {
   display: grid;
-  grid-template-columns: 44px 1fr 100px 110px 44px;
+  grid-template-columns: 44px 1fr 130px 100px 110px 44px;
   padding: 0 12px;
   border-bottom: 1px solid var(--border-base);
   align-items: center;
   background: var(--bg-content);
   transition: background 0.1s;
+
+  // Must stay in step with ConvertFileTable__head.
+  &--lossless {
+    grid-template-columns: 44px 1fr 100px 110px 44px;
+  }
 
   &:last-child { border-bottom: none; }
   &:hover { background: var(--bg-hover); }
@@ -75,6 +80,49 @@
 
   &__result-size { color: var(--green); }
 
+  &__quality {
+    padding: 12px 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__quality-value {
+    font-size: 0.8125rem;
+    color: var(--accent-light);
+    font-family: monospace;
+    min-width: 36px;
+  }
+
+  &__quality-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--bg-card);
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: none;
+    }
+  }
+
   &__status { padding: 12px 6px; }
 
   &__status-badge {
@@ -103,9 +151,16 @@
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
       'delete info info'
+      '. quality quality'
       '. status convert';
     gap: 0 12px;
     padding: 0 16px 14px;
+
+    &--lossless {
+      grid-template-areas:
+        'delete info info'
+        '. status convert';
+    }
 
     &__delete {
       grid-area: delete;
@@ -123,6 +178,15 @@
 
     &__file-name-desktop { display: none; }
     &__file-name-mobile  { display: inline; }
+
+    &__quality {
+      grid-area: quality;
+      padding: 0 0 12px;
+      align-self: center;
+    }
+
+    // The 60px desktop track is too small to drag with a thumb.
+    &__quality-slider { flex: 1; width: auto; min-width: 0; }
 
     &__status {
       grid-area: status;

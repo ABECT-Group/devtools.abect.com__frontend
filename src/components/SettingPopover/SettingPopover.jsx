@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import './QualityPopover.scss'
+import './SettingPopover.scss'
 
-export default function QualityPopover({ value, onChange }) {
+/**
+ * Gear button in a table column header that opens a slider applying one value
+ * to every file at once. Shared by the converters that expose a per-file
+ * setting in the same column: the header sets the baseline for the whole
+ * batch, each row can still override it.
+ *
+ *   <SettingPopover label="Quality for all files"
+ *                   value={globalQuality} onChange={setGlobalQuality}
+ *                   min={1} max={100} suffix="%" />
+ */
+export default function SettingPopover({ label, value, onChange, min, max, suffix = '' }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
 
@@ -20,12 +30,12 @@ export default function QualityPopover({ value, onChange }) {
   }, [open])
 
   return (
-    <span className="QualityPopover" ref={rootRef}>
+    <span className="SettingPopover" ref={rootRef}>
       <button
         type="button"
-        className={`QualityPopover__btn${open ? ' QualityPopover__btn--open' : ''}`}
+        className={`SettingPopover__btn${open ? ' SettingPopover__btn--open' : ''}`}
         onClick={() => setOpen(prev => !prev)}
-        aria-label="Set quality for all files"
+        aria-label={label}
         aria-expanded={open}
       >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -41,18 +51,18 @@ export default function QualityPopover({ value, onChange }) {
       </button>
 
       {open && (
-        <div className="QualityPopover__popup" role="dialog" aria-label="Quality for all files">
-          <div className="QualityPopover__title">Quality for all files</div>
-          <div className="QualityPopover__control">
+        <div className="SettingPopover__popup" role="dialog" aria-label={label}>
+          <div className="SettingPopover__title">{label}</div>
+          <div className="SettingPopover__control">
             <input
               type="range"
-              className="QualityPopover__slider"
-              min="10"
-              max="100"
+              className="SettingPopover__slider"
+              min={min}
+              max={max}
               value={value}
               onChange={event => onChange(Number(event.target.value))}
             />
-            <span className="QualityPopover__value">{value}%</span>
+            <span className="SettingPopover__value">{value}{suffix}</span>
           </div>
         </div>
       )}

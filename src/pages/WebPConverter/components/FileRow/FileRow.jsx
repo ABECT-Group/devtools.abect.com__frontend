@@ -16,6 +16,7 @@ function shortenFileName(name) {
 export default function FileRow({ file, onQualityChange, onConvert, onDownload, onDelete, onPreviewClick }) {
   const isConverting = file.status === 'converting'
   const isDone = file.status === 'done'
+  const isError = file.status === 'error'
   const mobileFileName = shortenFileName(file.name)
 
   const resultPreviewUrl = useMemo(() => {
@@ -63,6 +64,11 @@ export default function FileRow({ file, onQualityChange, onConvert, onDownload, 
             {isDone && file.resultSize != null && (
               <>{' → '}<span>{formatSize(file.resultSize)}</span></>
             )}
+            {isError && (
+              <span className="FileRow__file-error">
+                {' · '}Conversion failed — press Convert to retry
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -94,10 +100,18 @@ export default function FileRow({ file, onQualityChange, onConvert, onDownload, 
             </span>
           </button>
         ) : (
-          <div className={`FileRow__preview-placeholder${isConverting ? ' FileRow__preview-placeholder--loading' : ''}`}>
+          <div className={`FileRow__preview-placeholder${
+            isConverting ? ' FileRow__preview-placeholder--loading' : ''
+          }${isError ? ' FileRow__preview-placeholder--error' : ''}`}>
             {isConverting ? (
               <svg className="FileRow__preview-spinner" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="28 56"/>
+              </svg>
+            ) : isError ? (
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Conversion failed">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2"/>
+                <path d="M12 7.5v5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
               </svg>
             ) : (
               <span className="FileRow__preview-dash">—</span>

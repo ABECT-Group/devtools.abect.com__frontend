@@ -1,6 +1,6 @@
 import { formatSize } from '../../utils/formatSize'
 import FileRow from '../FileRow/FileRow'
-import QualityPopover from '../QualityPopover/QualityPopover'
+import SettingPopover from '../../../../components/SettingPopover/SettingPopover'
 import { ClearAllButton, PrimaryButton, AccentButton } from '../../../../components/Buttons/Buttons'
 import Tooltip from '../../../../components/Tooltip/Tooltip'
 import './FileTable.scss'
@@ -19,11 +19,12 @@ export default function FileTable({ files, globalQuality, onGlobalQualityChange,
         <div className="FileTable__th"></div>
         <div className="FileTable__th">File</div>
         <div className="FileTable__th">
-          <QualityPopover value={globalQuality} onChange={onGlobalQualityChange} />
+          <SettingPopover label="Quality for all files" value={globalQuality}
+            onChange={onGlobalQualityChange} min={10} max={100} suffix="%" />
           Quality
           <Tooltip>
             <span className="Tooltip__row"><b>100%</b> — max quality, file barely shrinks</span>
-            <span className="Tooltip__row"><b>82%</b> — recommended: −50–70% size, quality looks the same</span>
+            <span className="Tooltip__row"><b>85%</b> — recommended: 25–34% smaller, quality looks the same</span>
             <span className="Tooltip__row"><b>10%</b> — max compression, visible artifacts</span>
           </Tooltip>
         </div>

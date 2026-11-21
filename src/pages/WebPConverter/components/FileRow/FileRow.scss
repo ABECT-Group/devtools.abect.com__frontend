@@ -79,6 +79,8 @@
     text-overflow: ellipsis;
 
     span { color: var(--green); }
+
+    .FileRow__file-error { color: var(--color-error); }
   }
 
   &__quality {
@@ -166,6 +168,12 @@
     height: 48px;
 
     &--loading svg { stroke: var(--accent); }
+
+    &--error {
+      color: var(--color-error);
+
+      svg { width: 20px; height: 20px; }
+    }
   }
 
   &__preview-dash {

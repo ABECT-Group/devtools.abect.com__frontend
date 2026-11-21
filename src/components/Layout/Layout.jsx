@@ -4,6 +4,7 @@ import AuthModal from '../AuthModal/AuthModal'
 import CookieConsent from '../CookieConsent/CookieConsent'
 import Header from '../Header/Header'
 import JsonLd from '../JsonLd/JsonLd'
+import PromoBanner from '../PromoBanner/PromoBanner'
 import Sidebar from '../Sidebar/Sidebar'
 import { ORGANIZATION_SCHEMA, buildToolBreadcrumb } from '../../config/schema'
 import './Layout.scss'
@@ -12,17 +13,51 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const { pathname, hash } = useLocation()
 
-  // The router keeps the old scroll offset on navigation, so a page opened from
-  // the bottom of another lands at the bottom. Skipped for #anchors (changelog
-  // links) so the browser can scroll to the target itself.
+  // The router neither resets nor restores scroll on navigation, and the browser
+  // only auto-scrolls to a #fragment on a real document load — never on a
+  // client-side route change. Both behaviours therefore have to live here.
+  //
+  // This used to bail out whenever a hash was present, on the assumption that
+  // the browser would handle it. It does not, so a link like
+  // /changelog#21-11-2026 did neither thing: it landed on the new page still
+  // scrolled to wherever the previous one was.
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (hash) {
+      // A malformed escape (a hand-typed or crawled "#%") makes
+      // decodeURIComponent throw, and an uncaught throw in an effect takes the
+      // whole tree down — there is no error boundary above this.
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        id = hash.slice(1)
+      }
+
+      // The DOM is committed before any effect runs and no anchor target sits
+      // behind a lazy boundary, so the element is present if it exists at all.
+      const target = document.getElementById(id)
+      if (target) {
+        // scrollIntoView honours scroll-margin-top, which is what keeps the
+        // target clear of the fixed header (see ChangelogCard.scss).
+        target.scrollIntoView({ behavior: 'instant', block: 'start' })
+        return
+      }
+      // A stale anchor — an entry that no longer exists — falls through to the
+      // top rather than leaving the page at the previous route's offset.
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
 
   // Site-wide structured data. Declared once here instead of in 50 page
   // components: the publisher entity on every page, and a Home › Tool
   // breadcrumb for every route registered in tools.js.
   const breadcrumb = buildToolBreadcrumb(pathname)
+
+  // The only banner Layout mounts is the home page's, at the very top. Tool
+  // pages get their own further down the page, emitted by ToolSection; no
+  // other route gets one, so there is nothing here to exclude.
+  const isHome = pathname === '/'
 
   useEffect(() => {
     if (!sidebarOpen) {
@@ -74,6 +109,7 @@ export default function Layout() {
       />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="Layout__content">
+        {isHome && <PromoBanner placement="top" />}
         <Outlet />
       </div>
       <CookieConsent />

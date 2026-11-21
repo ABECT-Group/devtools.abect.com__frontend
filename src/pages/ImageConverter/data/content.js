@@ -8,7 +8,16 @@ const FAQ_BATCH = {
   answer: 'Yes. Drop as many files as you need in one go and click "Convert all" to process everything at once. When done, click "Download all" to get a single ZIP archive containing all converted files.',
 }
 
-// All 20 conversion configs
+/**
+ * Step 2 of the how-to on the lossy routes (JPG and WebP output). PNG output
+ * is lossless and has no slider, so ImageConverter splices this in only when
+ * OUTPUT_HAS_QUALITY[to] is true — which keeps it out of 15 duplicated copies
+ * and out of the 7 pages where it would be a lie.
+ */
+export const QUALITY_STEP = (toLabel) =>
+  `Set the quality per file with the slider in the Quality column, or click the gear in the column header to apply one value to the whole batch. The default is 92 — visually lossless for ${toLabel}; 80–85 is the sweet spot when file size matters more.`
+
+// All 22 conversion configs
 export const CONVERSIONS = {
 
   // ─── TO JPG ───────────────────────────────────────────────────────────────
@@ -133,7 +142,7 @@ function convertPNGtoJPG(file, quality = 0.92) {
       { question: 'What happens to transparent areas when converting PNG to JPG?', answer: 'JPG does not support transparency. Any transparent areas in your PNG will be filled with white in the JPG output. If you need to preserve transparency, convert to WebP instead — WebP supports full alpha channel and is supported by all modern browsers.' },
       { question: 'Why is my JPG sometimes larger than the original PNG?', answer: 'This happens with simple graphics, screenshots with large flat-color areas, or images with very few colors. PNG\'s lossless compression handles uniform blocks of color very efficiently. JPG is optimized for photographs with complex gradients and textures — not for flat graphics or screenshots.' },
       { question: 'How do I convert PNG to JPG on Windows or Mac without software?', answer: 'Use this browser-based converter — no installation needed. Open the page, drop your PNG files, click Convert, and download. It works on Windows, Mac, Linux, and any modern mobile browser. No software, no plugins, no account.' },
-      { question: 'What quality setting does this converter use?', answer: 'This converter outputs JPG at quality 92, which is the professional standard that balances file size and visual quality. The difference from the original PNG is imperceptible for photographs at this setting. Tools targeting maximum compression typically use quality 70–80, which produces visible artifacts.' },
+      { question: 'What quality setting does this converter use?', answer: 'The default is quality 92 — the professional standard that balances file size and visual quality, and imperceptible from the original PNG for photographs. You can change it with the slider in the Quality column, per file or for the whole batch via the gear in the column header. Tools targeting maximum compression typically use 70–80, which produces visible artifacts.' },
       { question: 'Can I convert PNG to JPG in bulk?', answer: 'Yes. Drop multiple PNG files at once (or select them with the file picker), then click "Convert all" to process the entire batch. When done, use "Download all" to save everything as a single ZIP archive.' },
       { question: 'Is PNG to JPG conversion reversible?', answer: 'No. Once the original PNG is discarded, you cannot recover the lossless quality. Always keep the original PNG as a backup. Converting the JPG back to PNG will produce a lossless file, but the JPEG compression artifacts that were baked in will remain.' },
       { question: 'Does this converter work offline?', answer: 'Yes, once the page has loaded, the converter works without an internet connection. All processing is done locally using your browser\'s Canvas API — there is no server dependency at any step of the conversion.' },
@@ -349,7 +358,7 @@ function convertGIFtoJPG(file, quality = 0.92) {
       { question: 'Will the JPG look better than the GIF?', answer: 'For photographic content, yes — significantly better. GIF\'s 256-color limit produces visible banding on photos, gradients, and skin tones. JPG supports 16.7 million colors and renders complex images with smooth gradients. For simple logos and icons with few colors, the improvement is minor.' },
       { question: 'What happens to GIF transparency when converting to JPG?', answer: 'GIF supports single-color binary transparency. When converting to JPG, all transparent areas are filled with white — JPG has no transparency support of any kind. To preserve transparency in the output, convert GIF to PNG or WebP instead.' },
       { question: 'How do I extract the first frame of a GIF as a JPG?', answer: 'Drop the GIF onto this converter — it automatically renders and exports the first frame as a static JPG. No additional configuration needed. For extracting multiple specific frames or all frames separately, use a dedicated GIF editor like GIMP or Photoshop.' },
-      { question: 'What quality setting does this GIF to JPG converter use?', answer: 'This converter exports JPG at quality 0.92 (92%), the professional standard for visually lossless JPEG output. At this setting, compression artifacts are nearly invisible on photographic content. Note: GIF\'s 256-color dithering exists in the source — quality 92 JPG encodes what is there without adding new artifacts.' },
+      { question: 'What quality setting does this GIF to JPG converter use?', answer: 'Quality 92 by default — the professional standard for visually lossless JPEG output, where compression artifacts are nearly invisible on photographic content. The Quality column lets you set any value from 10 to 100, per file or for every file at once. Note: GIF\'s 256-color dithering exists in the source — a quality 92 JPG encodes what is there without adding new artifacts.' },
       { question: 'Is GIF to JPG conversion reversible?', answer: 'Not fully. Converting GIF to JPG applies JPEG lossy compression, discarding some image data. You can convert the JPG back to GIF, but JPEG artifacts remain baked in and the original palette structure is gone. Always keep the original GIF as a backup before deleting it.' },
       { question: 'Why does my converted JPG still show color banding?', answer: 'The banding originates in the GIF source, not in the JPG conversion. GIF\'s 256-color palette forces dithering on photos during the original GIF encoding — that artifact is already baked into the file. Converting to JPG preserves those dither patterns. For pixel-perfect output, start from the original uncompressed source, not the GIF.' },
       { question: 'Does this GIF to JPG converter work offline?', answer: 'Yes. Once the page has loaded, conversion works without an internet connection. All processing uses your browser\'s Canvas API — there is no server involved at any step.' },
@@ -370,7 +379,7 @@ function convertGIFtoJPG(file, quality = 0.92) {
       'Drop your BMP files onto the converter above — or click to browse and select multiple files.',
       'Click Convert on any individual file, or Convert all to process the entire batch at once.',
       'Download individually or click Download all for a ZIP archive.',
-      'Tip: BMP has no transparency — no quality difference to worry about. The JPG output is direct and visually identical at quality 0.92.',
+      'Tip: BMP has no transparency — nothing to flatten. At the default quality 92 the JPG is visually identical to the bitmap, and the Quality column is there if you want it smaller.',
     ],
     sections: [
       {
@@ -530,7 +539,7 @@ function convertGIFtoJPG(file, quality = 0.92) {
       { question: 'Is AVIF to JPG conversion lossless?', answer: 'No. The conversion decodes AVIF to raw pixels and re-encodes as JPG at quality 0.92 — high quality but not bit-for-bit identical. If you need pixel-perfect preservation, convert AVIF to PNG (lossless) instead.' },
       { question: 'Is AVIF better than WebP?', answer: 'AVIF achieves 20–50% better compression than WebP at the same quality, making it the most efficient common format. However, WebP has broader compatibility — 97% browser support vs ~90% for AVIF, and wider support in design tools. For maximum compression: AVIF. For broadest compatibility: WebP.' },
       { question: 'Can I convert AVIF to JPG on iPhone or Android?', answer: 'Yes. This converter works in any modern mobile browser — Safari on iPhone, Chrome on Android. No app install required. Tap the file picker, select your AVIF files, convert, and download.' },
-      { question: 'What quality does the JPG output use?', answer: 'The converter uses quality 0.92 (92%), producing high-quality output visually indistinguishable from the original for most images. File size will be larger than the AVIF source but smaller than an uncompressed TIFF or PNG.' },
+      { question: 'What quality does the JPG output use?', answer: 'Quality 92 by default, producing output visually indistinguishable from the original for most images. You can move the slider in the Quality column down for smaller files, or set one value for the whole batch with the gear in the column header. File size will be larger than the AVIF source but smaller than an uncompressed TIFF or PNG.' },
       { question: 'Does the converter work without an internet connection?', answer: 'Yes. Once the page has loaded, the converter runs entirely in your browser. Disconnect from the internet and it continues converting files. Your AVIF images are never transmitted anywhere.' },
       FAQ_BATCH,
       FAQ_UPLOAD,
@@ -1375,7 +1384,7 @@ function convertWebPtoPNG(file) {
       { question: 'Can I convert Figma exports from PNG to WebP?', answer: 'Yes. Export your assets from Figma as PNG, then drop them onto the converter. Transparency is fully preserved, and the WebP output is production-ready for web use. The batch download as ZIP makes it easy to replace the PNG folder in your project.' },
       { question: 'Can I convert PNG to WebP on iPhone or Android?', answer: 'Yes. The converter runs in any modern mobile browser — Safari on iPhone, Chrome on Android. Tap the upload area to select files from your device, convert, and download the WebP directly to your file storage.' },
       { question: 'Does the WebP output support semi-transparent pixels?', answer: 'Yes. WebP supports full 8-bit alpha channel — the same as PNG. Semi-transparent pixels (partial opacity, drop shadows, soft edges) are preserved exactly. There is no dithering or rounding of alpha values.' },
-      { question: 'What quality setting does this converter use?', answer: 'The default quality is 0.92 (92%). For logos, icons, and UI graphics, this is visually indistinguishable from lossless. For photographic PNG content you can accept lower quality — 0.80 typically produces no visible difference with even smaller output.' },
+      { question: 'What quality setting does this converter use?', answer: 'The default quality is 92. For logos, icons, and UI graphics, this is visually indistinguishable from lossless. For photographic PNG content you can drop the slider to around 80 — typically no visible difference with even smaller output. The slider works per file, and the gear in the column header applies one value to the whole batch.' },
       FAQ_BATCH,
       FAQ_UPLOAD,
     ],
@@ -1463,8 +1472,8 @@ reader.readAsDataURL(file);` },
       {
         heading: 'How JPG to WebP conversion works in your browser',
         blocks: [
-          { type: 'p', text: 'This converter uses the HTML5 Canvas API to re-encode your JPG as WebP. The JPG is loaded into an HTMLImageElement, drawn onto an off-screen canvas, and exported via canvas.toBlob() with MIME type image/webp at quality 0.82.' },
-          { type: 'p', text: 'WebP quality 0.82 is roughly equivalent to JPEG quality 92 in visual output — but the WebP encoder achieves 25–34% smaller file sizes due to its more efficient compression algorithm. The Blob is downloaded via URL.createObjectURL(). No data leaves the browser tab.' },
+          { type: 'p', text: 'This converter uses the HTML5 Canvas API to re-encode your JPG as WebP. The JPG is loaded into an HTMLImageElement, drawn onto an off-screen canvas, and exported via canvas.toBlob() with MIME type image/webp at the quality you set in the Quality column — 0.92 by default.' },
+          { type: 'p', text: 'WebP quality 0.82 is roughly equivalent to JPEG quality 92 in visual output — and the WebP encoder still achieves 25–34% smaller file sizes thanks to its more efficient compression algorithm, which is why dropping the slider to the low 80s is a safe default for photographs. The Blob is downloaded via URL.createObjectURL(). No data leaves the browser tab.' },
           { type: 'code', label: 'JavaScript', code: `// Simplified JPG to WebP conversion pipeline:
 function convertJPGtoWebP(file, quality = 0.82) {
   return new Promise((resolve) => {
@@ -1496,7 +1505,7 @@ function convertJPGtoWebP(file, quality = 0.82) {
       { question: 'Do I need to keep the original JPG after converting to WebP?', answer: 'Yes — keep the JPG as a fallback for email clients, print services, and any workflows that require JPG. Use WebP for web delivery and keep the JPG as a backup alongside it.' },
       { question: 'Does this converter work offline?', answer: 'Yes. Once the page has loaded, conversion works without an internet connection. All processing uses your browser\'s Canvas API — there is no server involved at any step.' },
       { question: 'Does this JPG to WebP converter work on iPhone and Android?', answer: 'Yes. The converter works on Safari (iPhone/iPad), Chrome and Firefox (Android), and any modern mobile browser. Select JPG files from your Photos or Files app, convert, and download the WebP files directly to your device.' },
-      { question: 'What quality setting does this JPG to WebP converter use?', answer: 'This converter outputs WebP at quality 0.82, which is visually equivalent to JPEG at quality 90–92. At this setting the WebP file is 25–34% smaller than the JPG while appearing identical at normal viewing sizes. Most professional WebP workflows target a quality range of 0.80–0.85.' },
+      { question: 'What quality setting does this JPG to WebP converter use?', answer: 'The default is quality 92, which keeps the WebP visually identical to the JPG source while still landing 25–34% smaller. Most professional WebP workflows target 80–85 — set that with the slider in the Quality column, per file or for the whole batch via the gear in the column header.' },
       { question: 'Does WebP support transparency that JPG does not?', answer: 'Yes. WebP supports full alpha-channel transparency, while JPG has no transparency support. Converting JPG to WebP does not add transparency — the JPG source has no alpha data to carry over. If you need a transparent WebP, convert from PNG to WebP instead.' },
       { question: 'Is JPG to WebP conversion reversible?', answer: 'Not losslessly. The WebP was encoded from a JPEG, which already discarded some image data during JPEG compression. Converting the WebP back to JPG reapplies JPEG compression on top of that — always keep the original JPG as a master backup before deleting it.' },
       FAQ_BATCH,
@@ -2063,7 +2072,7 @@ meta  — metadata box
       { question: 'How do I convert HEIC to JPG on Windows for free?', answer: 'Drop your HEIC files onto this converter, click "Convert all", then download the JPGs. Everything runs in your browser — no app installation, no Microsoft Store codec purchase, no upload. Works on Windows 10 and Windows 11 in Chrome or Edge.' },
       { question: 'How do I convert HEIC to JPG on a Mac?', answer: 'Open this page in any browser on your Mac, drop your HEIC files, and download the JPGs. On Safari, conversion is native and instant. On Chrome or Firefox, a small WebAssembly decoder loads on first use and the conversion takes a few seconds.' },
       { question: 'Why does my iPhone save photos as HEIC instead of JPG?', answer: 'Apple switched to HEIC by default with iOS 11 (2017) because HEIC photos are roughly 50% smaller than JPG at the same quality — preserving iPhone storage. You can disable this in Settings → Camera → Formats → Most Compatible to shoot in JPG directly, but storage usage will increase significantly.' },
-      { question: 'Will converting HEIC to JPG reduce image quality?', answer: 'The converter uses quality 0.80 (80%), which gives a good balance between file size and visual quality for standard photography. There will be a small amount of re-compression loss since JPG is a lossy format — but at quality 0.80, the difference is not visible on a phone or monitor at normal viewing sizes.' },
+      { question: 'Will converting HEIC to JPG reduce image quality?', answer: 'There is a small amount of re-compression loss, because JPG is a lossy format. The default quality is 92, at which the difference is not visible on a phone or monitor at normal viewing sizes; drop the slider towards 80 if you want noticeably smaller files from a photo library. The Quality column sets it per file, and the gear in its header sets it for every file at once.' },
       { question: 'Why does the HEIC file take a few seconds to convert on Chrome?', answer: 'Chrome and Firefox do not support HEIC natively, so the converter lazy-loads a WebAssembly build of the libheif decoder (~1.2 MB) on first use. After the initial load, subsequent HEIC conversions in the same session are instant. On Safari, there is no delay because HEIC is decoded natively by macOS or iOS.' },
       { question: 'Can I convert multiple HEIC files at once?', answer: 'Yes. Drop as many HEIC files as you need in one go, then click "Convert all" to process the batch, and "Download all" to get a single ZIP archive with all JPG files. There is no file count limit per session.' },
       { question: 'Does HEIC support transparency? What happens when converting to JPG?', answer: 'HEIC supports an alpha channel for transparency. JPG does not support transparency. When a transparent HEIC is converted to JPG, transparent areas are filled with white. If you need to preserve transparency, convert to PNG instead.' },

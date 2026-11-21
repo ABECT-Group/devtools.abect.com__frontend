@@ -11,8 +11,11 @@ import CodeBox from '../../components/CodeBox/CodeBox'
 import Table from '../../components/Table/Table'
 import ConvertFileTable from './components/ConvertFileTable/ConvertFileTable'
 import FormatSelector from './components/FormatSelector/FormatSelector'
-import { CONVERSIONS, FORMAT_CARD_DESC } from './data/content'
-import { FORMAT_LABELS, OUTPUT_EXT, OUTPUT_MIME, OUTPUT_QUALITY } from './data/formats'
+import { CONVERSIONS, FORMAT_CARD_DESC, QUALITY_STEP } from './data/content'
+import {
+  DEFAULT_QUALITY, FORMAT_LABELS, OUTPUT_EXT, OUTPUT_HAS_QUALITY, OUTPUT_MIME,
+  SOURCE_ACCEPT,
+} from './data/formats'
 import { OG_IMAGE, buildHelmet } from './data/helmet'
 import { buildJsonLdApp, buildJsonLdFaq, buildJsonLdHowTo } from './data/jsonld'
 import { buildZip } from './utils/buildZip'
@@ -31,14 +34,29 @@ function renderText(text) {
   )
 }
 
+// A finished result belongs to the quality it was encoded at, so changing the
+// slider sends the file back to "ready" instead of leaving a stale blob that
+// no longer matches what the row displays.
+function withQuality(file, quality) {
+  if (file.quality === quality) return file
+  if (file.status === 'done') {
+    return { ...file, quality, status: 'ready', resultBlob: null, resultSize: null }
+  }
+  return { ...file, quality }
+}
+
 export default function ImageConverter() {
   const { pathname } = useLocation()
   const slug = pathname.slice(1)           // '/png-to-jpg' → 'png-to-jpg'
   const config = CONVERSIONS[slug]
 
   const [files, setFiles] = useState([])
+  // Seeds every newly added file; per-file sliders can still override it.
+  const [globalQuality, setGlobalQuality] = useState(DEFAULT_QUALITY)
   const filesRef = useRef(files)
-  filesRef.current = files
+  // Synced after commit, not during render: a discarded concurrent render must
+  // not leave the ref describing state that was never committed.
+  useEffect(() => { filesRef.current = files })
 
   // Reset files when slug changes (user switches format)
   const prevSlugRef = useRef(slug)
@@ -63,11 +81,11 @@ export default function ImageConverter() {
 
   if (!config) return <Navigate to="/png-to-jpg" replace />
 
-  const mimeType = OUTPUT_MIME[config.to]
-  const ext      = OUTPUT_EXT[config.to]
-  const quality  = OUTPUT_QUALITY[config.to]
-  const fromLabel = FORMAT_LABELS[config.from]
-  const toLabel   = FORMAT_LABELS[config.to]
+  const mimeType   = OUTPUT_MIME[config.to]
+  const ext        = OUTPUT_EXT[config.to]
+  const hasQuality = OUTPUT_HAS_QUALITY[config.to]
+  const fromLabel  = FORMAT_LABELS[config.from]
+  const toLabel    = FORMAT_LABELS[config.to]
 
   const pageUrl = buildHelmet(slug)
 
@@ -81,8 +99,11 @@ export default function ImageConverter() {
         id: crypto.randomUUID(),
         file,
         name: file.name,
-        type: file.type.split('/')[1]?.toUpperCase() || 'UNKNOWN',
+        // A .heic picked from disk often arrives with an empty file.type, which
+        // used to render as "UNKNOWN" on the HEIC routes.
+        type: isHeic ? 'HEIC' : (file.type.split('/')[1]?.toUpperCase() || 'UNKNOWN'),
         originalSize: file.size,
+        quality: globalQuality,
         status: 'ready',
         resultBlob: null,
         resultSize: null,
@@ -114,9 +135,11 @@ export default function ImageConverter() {
     setFiles(prev => prev.map(f => f.id === id ? { ...f, status: 'converting' } : f))
 
     try {
+      // toBlob wants 0–1; PNG is lossless, so it gets no quality at all.
+      const encodeQuality = hasQuality ? entry.quality / 100 : undefined
       const blob = config.from === 'heic'
-        ? await convertHeicImage(entry.file, mimeType)
-        : await convertImage(entry.file, mimeType, quality)
+        ? await convertHeicImage(entry.file, mimeType, encodeQuality)
+        : await convertImage(entry.file, mimeType, encodeQuality)
       setFiles(prev => prev.map(f =>
         f.id === id ? { ...f, status: 'done', resultBlob: blob, resultSize: blob.size } : f
       ))
@@ -136,6 +159,16 @@ export default function ImageConverter() {
     }
   }
 
+  function handleQualityChange(id, quality) {
+    setFiles(prev => prev.map(f => f.id === id ? withQuality(f, quality) : f))
+  }
+
+  function handleGlobalQualityChange(quality) {
+    setGlobalQuality(quality)
+    // Files mid-conversion keep the quality they started with; the rest follow.
+    setFiles(prev => prev.map(f => f.status === 'converting' ? f : withQuality(f, quality)))
+  }
+
   function handleDownload(id) {
     const entry = files.find(f => f.id === id)
     if (!entry?.resultBlob) return
@@ -153,8 +186,16 @@ export default function ImageConverter() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
+  // The quality step applies only to the lossy outputs (JPG, WebP), so it is
+  // spliced in after the "drop your files" step instead of being copy-pasted
+  // into 15 of the 22 content configs. Both the visible <ol> and the HowTo
+  // schema read from this one array, so they cannot drift apart.
+  const howToSteps = hasQuality
+    ? [config.howTo[0], QUALITY_STEP(toLabel), ...config.howTo.slice(1)]
+    : config.howTo
+
   const jsonLdApp   = buildJsonLdApp(config, pageUrl, fromLabel, toLabel)
-  const jsonLdHowTo = buildJsonLdHowTo(config, fromLabel, toLabel)
+  const jsonLdHowTo = buildJsonLdHowTo({ ...config, howTo: howToSteps }, fromLabel, toLabel)
   const jsonLdFaq   = buildJsonLdFaq(config)
 
   const relatedItems = config.relatedSlugs
@@ -195,16 +236,20 @@ export default function ImageConverter() {
         <FormatSelector from={config.from} to={config.to} />
         <DropZone
           onFilesAdded={addFiles}
+          accept={SOURCE_ACCEPT[config.from]}
           title={`Drop ${fromLabel} files here or click to select`}
-          {...(config.from === 'heic' && {
-            accept: 'image/heic,image/heif,.heic,.heif',
-            subtitle: 'HEIC and HEIF files — drag & drop or click to select',
-          })}
+          subtitle={config.from === 'heic'
+            ? 'HEIC and HEIF files — drag & drop or click to select'
+            : `${fromLabel} files — drag & drop or click to select, multiple files supported`}
         />
         {files.length > 0 && (
           <ConvertFileTable
             files={files}
             toLabel={toLabel}
+            hasQuality={hasQuality}
+            globalQuality={globalQuality}
+            onGlobalQualityChange={handleGlobalQualityChange}
+            onQualityChange={handleQualityChange}
             onConvert={handleConvert}
             onConvertAll={handleConvertAll}
             onDownload={handleDownload}
@@ -217,7 +262,7 @@ export default function ImageConverter() {
 
       <ContentSection title={`How to convert ${fromLabel} to ${toLabel}`}>
         <ol className="ContentSection__steps">
-          {config.howTo.map((step, i) => <li key={i}>{step}</li>)}
+          {howToSteps.map((step, i) => <li key={i}>{step}</li>)}
         </ol>
       </ContentSection>
 

@@ -20,6 +20,59 @@ const L = 'ChangelogCard__link'
 
 export const CHANGELOG = [
   {
+    title: 'Quality control on every image converter, a transparency fix for JPG output, and pages that open at the top',
+    summary: 'The 15 image converters that output JPG or WebP now have a Quality slider per file, plus a gear in the column header that sets one value for the whole batch. Transparent images flatten onto white when converted to JPG, not black. And every page opens at the top again.',
+    date: 'November 21, 2026',
+    datetime: '2026-11-21',
+    body: (
+      <>
+        <p>
+          <strong>Quality control.</strong> Every converter that outputs a lossy format — the seven{' '}
+          <Link to="/png-to-jpg" className={L}>*-to-JPG</Link> routes and the eight{' '}
+          <Link to="/jpg-to-webp" className={L}>*-to-WebP</Link> routes — now has a Quality column.
+          Each row has its own slider, and the gear icon in the column header opens a single slider
+          that applies one value to the entire batch. Moving either one sends an already-converted
+          file back to Ready, so the file you download always matches the number on screen. The
+          default is 92, visually lossless; 80–85 is the sweet spot when size matters more. The
+          seven *-to-PNG routes have no slider, because PNG is lossless and the setting would do
+          nothing.
+        </p>
+        <p>
+          <strong>Transparency on JPG output.</strong> JPG has no alpha channel, and the converters
+          were handing the browser a transparent canvas to encode — which composites onto black.
+          A cut-out logo converted from PNG, WebP, GIF or AVIF came out on a black square instead of
+          the white background every one of those pages describes. The canvas is now filled with
+          white before the image is drawn, so the output matches what the pages promise.
+        </p>
+        <p>
+          <strong>HEIC quality.</strong> <Link to="/heic-to-jpg" className={L}>HEIC to JPG</Link> and{' '}
+          <Link to="/heic-to-webp" className={L}>HEIC to WebP</Link> were pinned at quality 80 while
+          every other route encoded at 92. They now read the same slider as everything else.
+        </p>
+        <p>
+          <strong>Smaller fixes.</strong> A failed conversion in the{' '}
+          <Link to="/webp-converter" className={L}>WebP Converter</Link> now says so in the row —
+          previously an error was indistinguishable from an untouched file. The Saved total in the
+          converter footers shows a percentage next to the byte count. A HEIC file whose type the
+          browser does not report no longer shows up as “UNKNOWN”. And the file picker on each
+          converter now offers its own source format instead of every image type.
+        </p>
+        <p>
+          <strong>Navigation.</strong> Every page opens at the top again. Following a link while
+          scrolled halfway down a page used to land you on the next one at the old scroll offset.
+          The same bug kept the “Show more →” links on the home page from reaching their entry
+          on this page; both work now.
+        </p>
+        <p>
+          <strong>Abect Web Studio.</strong> There is now a block on the home page, and one under
+          each tool, pointing at the web studio I run. The tools themselves do not change — free,
+          no account, no limits, no third-party ads, exactly as before. It is simply where to find
+          me if you need the website itself built.
+        </p>
+      </>
+    ),
+  },
+  {
     title: 'New Image to Pixel Art converter, and one quality setting for all files in WebP Converter',
     summary: 'Image to Pixel Art turns photos into pixel art with a 1–10 pixel size and a color-palette quality slider, in the browser. The WebP Converter gained a gear icon beside Quality that sets one value for every file at once.',
     date: 'October 21, 2026',

@@ -1,0 +1,421 @@
+// A visual quote of agency.abect.com's home hero, so the values below are
+// the AGENCY's, hardcoded on purpose rather than mapped onto this site's
+// tokens — the block has to stay black and blue in both themes, which a
+// themed token could not do. Sources in AgencyAbect/frontend/src:
+//   client/modules/home/Hero/Hero.scss             (laptop, intro cascade)
+//   client/components/PageHero/PageHero.scss       (stripes, glow, band)
+//   client/components/ArrowButton/ArrowButton.scss (pill + arrow circle)
+//   app/(frontend)/[locale]/globals.scss           (the tokens inlined here)
+
+.PromoBanner {
+  // --- agency palette, inlined from their globals.scss ---
+  --promo-ink: #000000;          // --black
+  --promo-band: #000248;         // --hero-band
+  --promo-cta: #0037ef;          // --cta-strong
+  --promo-cta-hover: #234fff;    // --accentHover
+  --promo-label: #eeedff;        // --header-text
+  --promo-body: #d6d5f0;         // --hero-text
+  --promo-mark: #75a1fa;         // --logo-mark
+
+  position: relative;
+  // The bg layer and the band are both clipped by the radius; isolate keeps
+  // the layer's negative z-index from dropping behind the page background.
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  // Matches `main`, which this sits inside on a tool page and outside of on
+  // the home page; inside, it is simply a no-op.
+  max-width: 1024px;
+  min-height: 280px;
+  // 10px (--radius-lg, the largest token here) reads as a rounded input at
+  // this size; the agency hero is a full-bleed slab, so go wider.
+  border-radius: 14px;
+  // The blue strip along the bottom edge of every agency hero. Theirs is
+  // 33px under a ~560px block; the same share of a 280px one is 15px.
+  border-bottom: 15px solid var(--promo-band);
+  // Right pad is the laptop's gutter: 227px of artwork + 20px inset + air.
+  padding: 32px 272px 32px 36px;
+  background: var(--promo-ink);
+
+  @media (max-width: 767px) {
+    // No gutter here: the laptop keeps its height, hangs off the right edge
+    // and the copy runs over it rather than beside it.
+    min-height: 210px;
+    gap: 10px;
+    border-bottom-width: 10px;
+    padding: 22px 18px;
+  }
+
+  // Everything but the two decorative layers rides above the laptop, so a
+  // long headline on a narrow screen overlaps it instead of hiding behind.
+  > *:not(.PromoBanner__bg):not(.PromoBanner__visual) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Home page, above the fold and outside <main>.
+.PromoBanner--top {
+  margin: 0 auto 24px;
+
+  @media (max-width: 767px) {
+    margin-bottom: 20px;
+  }
+}
+
+// Tool pages, in the gap between ToolSection and the article below it.
+// ToolSection already leaves 80px under its rule, so the same below keeps
+// the banner reading as its own band rather than as part of the article.
+.PromoBanner--inline {
+  margin: 0 auto 80px;
+
+  @media (max-width: 767px) {
+    margin-bottom: 56px;
+  }
+}
+
+/* ── the ground: stripes + glow ──────────────────────────────────────────── */
+
+// A separate element rather than a background on the block itself, because
+// `inset: 0` stops at the padding box and therefore leaves the band unpainted.
+.PromoBanner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    // The agency ships this glow as a 1622px SVG: a circle r=411 under a
+    // 200px Gaussian blur, #0011FF fading out to #000A99. A radial-gradient
+    // is the same shape for no request — and a request is exactly what an
+    // LCP element must not make. Centred low, as in PageHero, whose glow
+    // centre sits 140px above the block's bottom edge.
+    radial-gradient(
+      68% 150% at 50% 96%,
+      rgba(0, 24, 255, 0.78) 0%,
+      rgba(0, 17, 220, 0.42) 26%,
+      rgba(0, 10, 153, 0.16) 52%,
+      rgba(0, 10, 153, 0) 76%
+    ),
+    // --stripe-hero: one tile, repeated across at 43px as in PageHero.
+    linear-gradient(
+      90deg,
+      rgba(40, 40, 53, 0) 0%,
+      rgba(78, 78, 121, 0.0255) 50%,
+      rgba(164, 146, 255, 0.0491) 100%
+    );
+  background-repeat: no-repeat, repeat-x;
+  background-size: 100% 100%, 43px 100%;
+}
+
+/* ── the laptop ──────────────────────────────────────────────────────────── */
+
+// Anchored bottom right, the way the agency anchors it to the bottom of
+// their hero. Their source is a 698×813 PNG at 504 KB; shipped here as WebP
+// at 566px / 39 KB and 420px / 24 KB, picked by srcset.
+.PromoBanner__visual {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  z-index: 0;
+  // Fills the padding box, so overflow never cuts into the laptop screen; the
+  // artwork's own frame already crops the wrist at its bottom edge, which
+  // lands it squarely on the blue band.
+  height: 100%;
+  aspect-ratio: 698 / 813;
+  pointer-events: none;
+
+  @media (max-width: 767px) {
+    // Same full height, but hanging a quarter of the banner's width off the
+    // right edge, where `overflow: hidden` crops it. Less of it lands under
+    // the copy, and what stays is the lit screen.
+    right: -25%;
+  }
+}
+
+.PromoBanner__laptop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* ── copy ────────────────────────────────────────────────────────────────── */
+
+.PromoBanner__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--promo-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  // The small square that precedes every agency tag and breadcrumb.
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 6px;
+    height: 5px;
+    background: var(--promo-mark);
+  }
+}
+
+// Looks like the agency's hero headline; is a <p>. Their face is Unbounded
+// via next/font — this site loads no web font at all, and one request here
+// would land on the LCP element, so weight and tracking carry it instead.
+.PromoBanner__title {
+  max-width: 14ch;
+  // White fill with a narrow pale-blue band parked off to the right; the
+  // sheen animation below walks it across once. 250% background width keeps
+  // every glyph covered for the whole travel — outside 100%→0% part of the
+  // lettering would fall off the gradient and paint transparent.
+  background: linear-gradient(105deg, #ffffff 42%, #b9ccff 50%, #ffffff 58%) 100% 0 / 250% 100%
+    no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  // Where the sheen ends. Without this the band would sit frozen mid-word
+  // whenever the animation does not run (reduced motion, or a tool page the
+  // reader never scrolls to).
+  background-position: 0 0;
+
+  @media (max-width: 767px) {
+    max-width: none;
+    font-size: 1.5rem;
+  }
+}
+
+.PromoBanner__text {
+  max-width: 62ch;
+  color: var(--promo-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+
+  @media (max-width: 767px) {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+/* ── the pill + glass arrow (ArrowButton.scss) ───────────────────────────── */
+
+.PromoBanner__cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  text-decoration: none;
+
+  &:hover .PromoBanner__cta-label {
+    background: var(--promo-cta-hover);
+  }
+
+  &:hover .PromoBanner__cta-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--promo-mark);
+    outline-offset: 3px;
+    border-radius: 30px;
+  }
+}
+
+.PromoBanner__cta-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 212px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 30px;
+  background: var(--promo-cta);
+  color: var(--promo-label);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+
+  @media (max-width: 767px) {
+    min-width: 0;
+    height: 42px;
+    padding: 0 22px;
+    font-size: 0.875rem;
+  }
+}
+
+// Glass disc overlapping the pill's right edge. The agency builds this with
+// a shared .glass class (backdrop-filter plus a masked gradient ring); with
+// a single instance on the page the ring is cheaper as an inset box-shadow.
+.PromoBanner__cta-arrow {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: rgba(19, 36, 83, 0.35);
+  backdrop-filter: blur(6px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+
+  svg {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Intro cascade — the agency's, from the tail of their Hero.scss.
+   Same keyframes and same easeOutQuint curve; the delays are roughly halved,
+   because theirs plays across a full viewport and this is a 280px band.
+   Order: ground → laptop → eyebrow → headline → copy → button → arrow, then
+   one pass of the sheen.
+
+   Everything hangs off --animate, which the component adds at render on the
+   home page and only on scroll-in further down a tool page. Without that
+   class nothing animates and nothing is hidden, which is what keeps the
+   prerendered markup readable before React loads and with no JS at all.
+
+   Cost on the home page: each piece begins at opacity 0, so the LCP
+   candidate inside the block is held back by its own delay — at most 0.18s,
+   for the headline. Everything animated is opacity / translate / scale /
+   rotate / filter, so nothing here triggers layout. The individual
+   translate / scale / rotate properties are used rather than transform,
+   which leaves the arrow's hover transform free during and after the run.
+   ───────────────────────────────────────────────────────────────────────── */
+
+$promo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes promo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+// Up from a blur into focus. Distance and blur per element via --rise/--blur.
+@keyframes promo-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 22px);
+    filter: blur(var(--blur, 6px));
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+@keyframes promo-laptop-in {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+    scale: 0.92;
+    rotate: -4deg;
+  }
+}
+
+@keyframes promo-arrow-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -90deg;
+  }
+}
+
+@keyframes promo-sheen {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0% 0;
+  }
+}
+
+.PromoBanner--animate {
+  .PromoBanner__bg {
+    animation: promo-fade 1.1s ease-out both;
+  }
+
+  .PromoBanner__visual {
+    animation: promo-laptop-in 1.1s $promo-ease 0.05s both;
+  }
+
+  .PromoBanner__eyebrow,
+  .PromoBanner__text,
+  .PromoBanner__cta {
+    animation: promo-rise 0.9s $promo-ease var(--d, 0s) both;
+  }
+
+  .PromoBanner__eyebrow {
+    --d: 0.1s;
+  }
+
+  .PromoBanner__text {
+    --d: 0.28s;
+  }
+
+  .PromoBanner__cta {
+    --d: 0.36s;
+  }
+
+  // Two at once: the rise, and the one-off sheen across the lettering.
+  .PromoBanner__title {
+    --d: 0.18s;
+    --rise: 34px;
+    --blur: 10px;
+    animation:
+      promo-rise 0.9s $promo-ease var(--d) both,
+      promo-sheen 1.4s ease-in-out 0.9s both;
+  }
+
+  .PromoBanner__cta-arrow {
+    animation: promo-arrow-in 0.8s $promo-ease 0.5s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .PromoBanner__cta-label,
+  .PromoBanner__cta-arrow {
+    transition: none;
+  }
+
+  .PromoBanner--animate {
+    .PromoBanner__bg,
+    .PromoBanner__visual,
+    .PromoBanner__eyebrow,
+    .PromoBanner__title,
+    .PromoBanner__text,
+    .PromoBanner__cta,
+    .PromoBanner__cta-arrow {
+      animation: none;
+    }
+
+    // animation: none would otherwise leave the gradient parked at 100%,
+    // showing the sheen band frozen mid-headline.
+    .PromoBanner__title {
+      background-position: 0 0;
+    }
+  }
+}
