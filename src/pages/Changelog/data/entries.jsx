@@ -45,10 +45,10 @@ export const CHANGELOG = [
           instead of returning an error.
         </p>
         <p>
-          <strong>Your data.</strong> The data stored for former accounts — email, conversations and
-          token history — is no longer used and will be permanently deleted when the assistant&apos;s
-          server is shut down; until then you can request a copy or earlier deletion at
-          support@abect.com. The <Link to="/privacy-policy#former-ai-assistant" className={L}>Privacy
+          <strong>Your data.</strong> The assistant&apos;s server was shut down the same day, and the
+          data stored for former accounts — email, conversations and token history — was permanently
+          deleted with it. The last nightly backup that still contains it rotates out by December 10,
+          2026; no other copy is kept. The <Link to="/privacy-policy#former-ai-assistant" className={L}>Privacy
           Policy</Link> and <Link to="/terms" className={L}>Terms</Link> were rewritten for a site
           without accounts, and the About page drops its AI section.
         </p>

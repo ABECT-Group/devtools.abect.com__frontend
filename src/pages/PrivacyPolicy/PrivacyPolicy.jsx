@@ -65,8 +65,8 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             Until December 1, 2026 the site offered an AI assistant, Lora, which required an
-            account. It has been retired. The data of those accounts is no longer used and will be
-            permanently deleted when its server is shut down — see{' '}
+            account. It has been retired, and the data of those accounts was permanently deleted
+            the same day — see{' '}
             <a href="#former-ai-assistant">Former AI assistant and user accounts</a>.
           </li>
         </ul>
@@ -104,11 +104,12 @@ export default function PrivacyPolicy() {
           password reset emails were delivered by <strong>Brevo</strong> (France, EU).
         </p>
         <p>
-          That data is no longer reachable from the site and is not used for anything. It remains
-          only on the decommissioned server until the server is wiped, at which point the database
-          and its application logs are <strong>permanently deleted</strong>, with no copy kept. We
-          will update this section with the date once that is done. Until then you can ask for a
-          copy of your data, or for its earlier deletion, at{' '}
+          On <strong>December 1, 2026</strong> the assistant&apos;s server was shut down and its
+          database, configuration and application logs were <strong>permanently deleted</strong>.
+          The only remaining copies are inside the nightly server backups, which are kept on the
+          same server and rotated automatically after seven days: the last backup that contains it is
+          deleted by <strong>December 10, 2026</strong>. No other copy is kept, and nothing can be
+          restored from it after that date. Questions about it go to{' '}
           <a href="mailto:support@abect.com">support@abect.com</a>.
         </p>
       </section>
@@ -203,7 +204,7 @@ export default function PrivacyPolicy() {
       <section className="PrivacyPolicy__section">
         <h2>How long we keep it</h2>
         <ul>
-          <li>Data of former Lora accounts — until the decommissioned server is wiped, then deleted permanently</li>
+          <li>Data of former Lora accounts — deleted on December 1, 2026; the last backup copy expires by December 10, 2026</li>
           <li>Analytics data — per Google&apos;s and Microsoft&apos;s own retention policies</li>
           <li>Local storage — until you clear it in your browser</li>
         </ul>
@@ -218,9 +219,9 @@ export default function PrivacyPolicy() {
         </p>
         <ul>
           <li>
-            <strong>Former Lora accounts</strong> — email{' '}
-            <a href="mailto:support@abect.com">support@abect.com</a> from the address you
-            registered with to request a copy or earlier deletion; we will respond within 30 days.
+            <strong>Former Lora accounts</strong> — the data has been deleted, so there is nothing
+            left to access or export. For any question about it, email{' '}
+            <a href="mailto:support@abect.com">support@abect.com</a>; we will respond within 30 days.
           </li>
           <li>
             <strong>Withdrawing analytics consent</strong> — Cookie Settings, in the sidebar footer.

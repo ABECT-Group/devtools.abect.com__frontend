@@ -105,7 +105,7 @@ export const FAQ = [
   },
   {
     question: 'Why is there no AI assistant on the site any more?',
-    answer: 'There was one — Lora, a chat assistant for schema markup — from June to December 2026. It was retired on December 1, 2026 to keep the site focused on what it does best: free tools that run entirely in your browser. Accounts created for Lora are closed, and their stored data will be permanently deleted when its server is shut down; the Privacy Policy has the details. When an AI coding agent is the better choice and when a browser tool wins is covered on the Tools vs AI page.',
+    answer: 'There was one — Lora, a chat assistant for schema markup — from June to December 2026. It was retired on December 1, 2026 to keep the site focused on what it does best: free tools that run entirely in your browser. Accounts created for Lora are closed and their stored data was permanently deleted the same day; the Privacy Policy has the details. When an AI coding agent is the better choice and when a browser tool wins is covered on the Tools vs AI page.',
   },
   {
     question: 'Can I use the generated files commercially?',

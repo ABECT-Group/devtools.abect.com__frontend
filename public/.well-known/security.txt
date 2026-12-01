@@ -4,18 +4,14 @@
 # receipt, and we will not pursue legal action against good-faith research.
 
 Contact: mailto:support@abect.com
-Expires: 2027-08-05T00:00:00.000Z
+Expires: 2027-11-30T00:00:00.000Z
 Preferred-Languages: en, uk
 Canonical: https://devtools.abect.com/.well-known/security.txt
 Policy: https://devtools.abect.com/terms
 
 # In scope:
-#   devtools.abect.com        — website
-#   devtools-api.abect.com    — API
+#   devtools.abect.com        — website (static, served by Vercel)
 #
-# Please do not run automated scanners or load tests against the API; it is a
-# free service on a single server. Manual, low-volume testing only. Do not
-# access, modify or delete data belonging to other users — if you find a way
-# to, stop and report it.
+# devtools-api.abect.com was retired on 2026-12-01 and is out of scope.
 #
 # Please give us a reasonable window to ship a fix before public disclosure.
