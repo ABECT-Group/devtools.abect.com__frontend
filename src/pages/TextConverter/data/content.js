@@ -1006,7 +1006,7 @@ style="background-color: #fff; font-size: 16px; margin-top: 8px; z-index: 100; -
       blocks: [
         {
           type: 'p',
-          text: 'For components with nested logic, unclear prop structures, or multiple layers of composition, [Lora — Abect\'s AI assistant](/ai) converts JSX to HTML conversationally, explains every change, and reports any syntax errors it fixed along the way.',
+          text: 'This converter works on the markup itself. A component whose output depends on logic — conditionals, mapped lists, props passed in from other files — has no single static HTML equivalent until it runs. For those, render the component, or hand it to an AI coding agent such as Claude Code that can read the surrounding files. [Online tools vs AI coding agents](/ai) covers where each approach wins.',
         },
       ],
     },

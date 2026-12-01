@@ -200,7 +200,7 @@ const PRODUCT = {
       blocks: [
         {
           type: 'p',
-          text: 'For non-standard or data-heavy products, [Lora\'s Product Schema skill](/ai) generates a complete, validated JSON-LD from a plain English product description — no form to fill, no field lookup. Lora normalises price, currency, availability, and GTIN automatically, and flags values that would fail Google\'s Rich Results validation.',
+          text: 'An AI assistant — a chat model, or a coding agent such as Claude Code or Codex — can draft Product JSON-LD from a plain-English description, which helps with unusual products. Check the draft before publishing: language models sometimes add properties that do not exist in schema.org, or leave out a field Google needs for the rich result. The form above emits only defined properties and lists every missing required field as you type. [Online tools vs AI coding agents](/ai) compares the two approaches in detail.',
         },
       ],
     },

@@ -14,7 +14,7 @@ import './PromoBanner.scss'
  *   placement="inline"  every tool page, in the gap ToolSection leaves
  *                       between the tool itself and the article under it
  *                       (mounted by ToolSection, so no page has to remember)
- * Nowhere else — not /about, /changelog, the legal pages, /ai or /profile.
+ * Nowhere else — not /about, /changelog, the legal pages or the /ai article.
  *
  * The block is a visual quote of agency.abect.com's home hero
  * (AgencyAbect/frontend: Hero.scss, PageHero.scss, ArrowButton.scss): black

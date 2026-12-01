@@ -1,0 +1,84 @@
+.ToolsVsAi {
+  &__meta {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin: -8px 0 20px;
+  }
+
+  &__link {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-light);
+      text-decoration: underline;
+    }
+  }
+
+  // Tells returning visitors why the chat they bookmarked is gone
+  &__note {
+    max-width: 720px;
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-blue);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+  }
+
+  &__intro {
+    margin-bottom: 40px;
+  }
+
+  // ── Per-section links into the tools ────────────────────────
+  &__tools {
+    margin-top: 20px;
+  }
+
+  &__tools-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  &__tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  &__tool {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+  }
+
+  &__tool-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  &__tool-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+}

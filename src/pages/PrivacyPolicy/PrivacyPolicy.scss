@@ -19,6 +19,11 @@
     margin-top: 22px;
   }
 
+  // Anchored from the "Short version" list — keep the heading clear of the fixed header
+  &__section {
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+
   h2 {
     font-size: 1rem;
     font-weight: 600;

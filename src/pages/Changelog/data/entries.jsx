@@ -20,6 +20,42 @@ const L = 'ChangelogCard__link'
 
 export const CHANGELOG = [
   {
+    title: 'Lora and user accounts are retired — the site is browser tools only again',
+    summary: 'Lora, the AI assistant, is retired, and with it sign-in, profiles and the token allowance. Every tool still runs in your browser with no account. /ai is now an article on when a browser tool beats Claude Code or Codex, and the Privacy Policy covers the data of former accounts.',
+    date: 'December 1, 2026',
+    datetime: '2026-12-01',
+    body: (
+      <>
+        <p>
+          <strong>Lora is retired.</strong> The AI assistant that launched in June needed an account,
+          a token allowance and a server of its own — the only part of the site that did. It did not
+          live up to what we hoped for, so it is gone, together with sign-up, sign-in, the profile
+          pages and the token badge. The header, sidebar and tool pages lose the AI toggle,
+          the conversation list and the &ldquo;Try Lora&rdquo; hints. Nothing changes for the tools
+          themselves: all of them still run entirely in your browser, with no account, no upload and
+          no limit.
+        </p>
+        <p>
+          <strong>A new article at the old address.</strong>{' '}
+          <Link to="/ai" className={L}>/ai</Link> now answers a fair question — why use an online
+          tool when you have Claude Code, Codex or Cursor? It covers where a deterministic,
+          local tool wins (conversions, images, anything defined by a spec), where an AI agent is the
+          better choice, and how the two fit into one workflow, with links into the tools for each
+          case. Old conversation links and the sign-in and profile URLs now redirect permanently
+          instead of returning an error.
+        </p>
+        <p>
+          <strong>Your data.</strong> The data stored for former accounts — email, conversations and
+          token history — is no longer used and will be permanently deleted when the assistant&apos;s
+          server is shut down; until then you can request a copy or earlier deletion at
+          support@abect.com. The <Link to="/privacy-policy#former-ai-assistant" className={L}>Privacy
+          Policy</Link> and <Link to="/terms" className={L}>Terms</Link> were rewritten for a site
+          without accounts, and the About page drops its AI section.
+        </p>
+      </>
+    ),
+  },
+  {
     title: 'Quality control on every image converter, a transparency fix for JPG output, and pages that open at the top',
     summary: 'The 15 image converters that output JPG or WebP now have a Quality slider per file, plus a gear in the column header that sets one value for the whole batch. Transparent images flatten onto white when converted to JPG, not black. And every page opens at the top again.',
     date: 'November 21, 2026',

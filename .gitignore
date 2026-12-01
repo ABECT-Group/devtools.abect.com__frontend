@@ -23,6 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 /temp
+# Frozen auth + Lora AI layer, moved out of src/ on 2026-12-01 (see its README)
+/temp/backend-features
 /docs
 .claude
 .env

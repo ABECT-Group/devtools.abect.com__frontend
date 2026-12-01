@@ -12,9 +12,7 @@
 
 ## What is this?
 
-[devtools.abect.com](https://devtools.abect.com) has two clearly separated layers.
-
-**Layer 1 — 54 free browser tools.** No backend, no uploads, no account. Everything runs in the browser via native APIs (Canvas, File, Blob URL, TypedArrays). Files never leave the device.
+[devtools.abect.com](https://devtools.abect.com) is **54 free browser tools**. No backend, no uploads, no account. Everything runs in the browser via native APIs (Canvas, File, Blob URL, TypedArrays). Files never leave the device.
 
 | Category | Count | Tools |
 |----------|-------|-------|
@@ -23,9 +21,9 @@
 | **SEO** | 8 | Meta Tag Generator, OG Image Generator, and 6 JSON-LD schema generators (Product, Article, FAQ, Organization, Local Business, Breadcrumb) |
 | **Utilities** | 4 | QR code generators: link, plain text, WiFi, vCard — custom colours, centre logo, PNG / SVG export |
 
-**Layer 2 — Lora, an AI assistant** at `/ai`. Unlike everything above, it runs server-side: it requires a free account and spends tokens from a monthly allowance, calling `devtools-api.abect.com` (a separate repository) which proxies DeepSeek. The free browser tools are unaffected by it and stay account-free.
+Every tool is account-free and nothing on the site calls a backend. Don't hardcode the tool count in new copy — derive it from `tools.js`, and update the figure above when a tool is added.
 
-The distinction matters throughout the codebase and the copy: the home page counts and describes **only** the free tools (every `tools.js` entry except `category: 'AI'`). Don't hardcode the number in new copy — derive it from the registry, and update the figure above when a tool is added.
+`/ai` is an article, not a tool: *why use an online tool when you have Claude Code?* It used to host Lora, an AI assistant with accounts and a separate backend; that layer was retired on 2026-12-01 (see the changelog).
 
 ---
 
@@ -54,14 +52,14 @@ User downloads the result
 | UI | React 19 |
 | Bundler | Vite 8 (rolldown) |
 | Routing | React Router 7 — classic `<Routes>`, not the data router |
-| State | Zustand (auth, conversations, theme) |
+| State | Zustand (theme) |
 | Head tags | React 19 native metadata hoisting, via `react-helmet-async` |
 | Styles | SCSS, BEM, one file per component, all colours through CSS custom properties |
 | Rendering | SSG — every route prerendered to static HTML at build time |
 | Deployment | Vercel |
 | Analytics | GTM → GA4 + Microsoft Clarity (consent-gated), Vercel Web Analytics (cookieless) |
 
-Lazy-loaded on demand only: `jszip`, `marked`, `turndown`, `js-yaml`, `react-markdown` + `remark-gfm`, and a WebAssembly build of `libheif` (`heic-to`) that loads only when a HEIC file is detected.
+Lazy-loaded on demand only: `jszip`, `marked`, `turndown`, `js-yaml`, and a WebAssembly build of `libheif` (`heic-to`) that loads only when a HEIC file is detected.
 
 ---
 
@@ -83,7 +81,7 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
-`VITE_API_URL` in `.env` points at the backend for the AI layer (`http://localhost:3001` in dev). The browser tools work without it.
+No environment variables are needed.
 
 ### Production build
 
@@ -118,8 +116,7 @@ node tests/<name>.test.mjs   # plain Node assertions, no framework
 ├── scripts/
 │   └── prerender.mjs             # SSG pass: HTML + sitemap.xml + llms.txt + 404.html
 ├── src/
-│   ├── api/                      # fetch wrappers per domain (auth, user, ai, skills)
-│   ├── store/                    # Zustand stores
+│   ├── store/                    # Zustand store (theme)
 │   ├── config/
 │   │   ├── tools.js              # SINGLE SOURCE OF TRUTH — drives prerender, sitemap, llms.txt, home index
 │   │   ├── site.js               # BASE_URL, buildPageUrl, buildOgImageUrl
@@ -140,13 +137,12 @@ node tests/<name>.test.mjs   # plain Node assertions, no framework
 │   │   ├── ImageToPixelArt/      # single tool: pixel size + color-palette sliders, PNG export
 │   │   ├── QrCodeGenerator/      # family page: 4 QR routes (Utilities)
 │   │   ├── FaviconGenerator/  WebPConverter/  MetaTagsGenerator/  OGImageGenerator/
-│   │   ├── AiPage/               # Lora — chat, SSE streaming, skills
+│   │   ├── ToolsVsAi/            # /ai — article: online tools vs AI coding agents
 │   │   ├── About/  Terms/  PrivacyPolicy/  NotFound/
-│   │   └── Login/  Register/  ForgotPassword/  ResetPassword/  Profile/
 │   ├── App.jsx                   # route definitions
 │   ├── entry-server.jsx          # SSR entry — also injects collected JSON-LD into <head>
 │   ├── main.jsx                  # client entry (hydration)
-│   └── prerender-routes.js       # sitemapRoutes (indexable) + noindexRoutes (private)
+│   └── prerender-routes.js       # sitemapRoutes — every prerendered page
 ├── docs/
 │   ├── contribution.md           # how to add a tool — read this before contributing
 │   └── technical_specification.md
@@ -186,16 +182,13 @@ So pages declare schemas with `<JsonLd data={…} />`, placed right after `</Hel
 
 A `FAQPage` schema must always match the `<FAQ>` items actually rendered — build both from the same array.
 
-### Indexable vs private routes
+### Routes
 
-`src/prerender-routes.js` exports two lists:
+`src/prerender-routes.js` exports **`sitemapRoutes`** — every page that is prerendered and listed in `sitemap.xml`: the tools from `tools.js` plus the hand-written non-tool pages (`/`, `/about`, `/changelog`, `/ai`, the legal pages).
 
-- **`sitemapRoutes`** — prerendered *and* listed in `sitemap.xml`
-- **`noindexRoutes`** — prerendered but kept out of the sitemap: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/profile/*`
+The former account and chat URLs (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/profile/*`, `/ai/:conversationId`) answer with permanent redirects defined in `vercel.json`.
 
-Private pages are still prerendered on purpose: they must answer **HTTP 200**, not fall through to `404.html`. A password-reset link landing on a 404 status is both a UX and an indexing problem. Every route in `noindexRoutes` must render `<meta name="robots" content="noindex">`; for anything behind `ProtectedRoute` that directive is declared in the guard itself, because during prerender `loading` is still true and no child page renders.
-
-`robots.txt` intentionally contains **no `Disallow` rules** — a crawler has to be able to fetch a page to read its `noindex`.
+`robots.txt` intentionally contains **no `Disallow` rules** — a crawler has to be able to fetch an old URL to see its redirect.
 
 ### Generated at build time
 
@@ -209,7 +202,7 @@ Private pages are still prerendered on purpose: they must answer **HTTP 200**, n
 
 ## Gotchas worth knowing before you touch the build
 
-**1. `renderToString` cannot render `React.lazy`.** The SSG pass uses `renderToString`, which does not support Suspense — a lazy component emits its *fallback* into the static HTML instead of the content. Route-level code splitting would therefore replace the indexable content of all 50+ pages with a loading placeholder. Heavy dependencies are dynamically imported at their call sites instead (`await import('jszip')` inside the ZIP builder, and so on). `React.lazy` is only safe for UI that never renders during prerender — the chat's Markdown renderer is one such case, because the prerendered `/ai` page has zero messages.
+**1. `renderToString` cannot render `React.lazy`.** The SSG pass uses `renderToString`, which does not support Suspense — a lazy component emits its *fallback* into the static HTML instead of the content. Route-level code splitting would therefore replace the indexable content of all 50+ pages with a loading placeholder. Heavy dependencies are dynamically imported at their call sites instead (`await import('jszip')` inside the ZIP builder, and so on). `React.lazy` is only safe for UI that never renders during prerender.
 
 **2. Never use a string replacement when injecting rendered markup.** In `String.prototype.replace`, a *string* replacement treats `$$`, `$&`, `` $` `` and `$'` as substitution patterns. Page copy containing a price range (`"$", "$$", "$$$"`), a regex or a shell snippet silently corrupts the output — `$&` literally injects the matched text back into the page. `scripts/prerender.mjs` uses replacer **functions** for exactly this reason. Do not "simplify" them back.
 

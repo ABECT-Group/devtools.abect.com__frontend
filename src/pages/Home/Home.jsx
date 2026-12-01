@@ -9,16 +9,12 @@ import { ORGANIZATION_ID } from '../../config/schema'
 import { TOOLS } from '../../config/tools'
 import './Home.scss'
 
-// The home page speaks only for the free, browser-only tools. The AI assistant
-// is a separate, account-based product and is not counted or described here.
-const FREE_TOOLS = TOOLS.filter(tool => tool.category !== 'AI')
-
 // The home page targets broad navigational intent ("free online developer
 // tools", "browser based file tools"). Transactional "X to Y" queries belong to
 // the individual tool pages — do not put them in this title or H1, or the home
 // page competes with its own converters for the same SERP.
 const PAGE_TITLE = 'Free Online Developer Tools — No Upload, No Signup | Abect'
-const PAGE_DESCRIPTION = `${FREE_TOOLS.length} free developer tools that run in your browser — image, text and code converters, compressors, favicon and SEO generators. No uploads, no account.`
+const PAGE_DESCRIPTION = `${TOOLS.length} free developer tools that run in your browser — image, text and code converters, compressors, favicon and SEO generators. No uploads, no account.`
 const PAGE_URL = 'https://devtools.abect.com/'
 const OG_IMAGE_URL = 'https://devtools.abect.com/seo/og.jpg'
 
@@ -137,7 +133,7 @@ const CATEGORIES = [
     heading: 'SEO & Schema',
     desc: 'Generate complete SEO meta tags — title, description, canonical URL, robots directives, Open Graph, Twitter Card and hreflang — plus JSON-LD schema markup for Product, Article, FAQ, Organization, Local Business and Breadcrumb. Live preview of every result.',
   },
-].map(group => ({ ...group, tools: FREE_TOOLS.filter(t => t.category === group.category) }))
+].map(group => ({ ...group, tools: TOOLS.filter(t => t.category === group.category) }))
 
 export default function Home() {
   const [bookmarkHint, setBookmarkHint] = useState(null)
@@ -165,7 +161,7 @@ export default function Home() {
     const isMac = /Mac/.test(navigator.platform || navigator.userAgent)
     setBookmarkHint(isMac ? '⌘D' : 'Ctrl+D')
   }
-  const popularTools = POPULAR_ROUTES.map(route => FREE_TOOLS.find(t => t.route === route)).filter(Boolean)
+  const popularTools = POPULAR_ROUTES.map(route => TOOLS.find(t => t.route === route)).filter(Boolean)
   const latestEntries = CHANGELOG.slice(0, CHANGELOG_PREVIEW)
 
   const faqSchema = {
@@ -183,8 +179,8 @@ export default function Home() {
   const toolListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    'name': `All ${FREE_TOOLS.length} free browser tools`,
-    'numberOfItems': FREE_TOOLS.length,
+    'name': `All ${TOOLS.length} free browser tools`,
+    'numberOfItems': TOOLS.length,
     'itemListElement': CATEGORIES.flatMap(group => group.tools).map((tool, i) => ({
       '@type': 'ListItem',
       'position': i + 1,
@@ -231,7 +227,7 @@ export default function Home() {
       <JsonLd data={faqSchema} />
 
       <h1 className="Home__heading">Free Online Developer Tools</h1>
-      <p className="Home__sub">{FREE_TOOLS.length} browser-based tools for images, text, code and SEO. Everything runs on your own device — no uploads, no account, no watermark, no limits.</p>
+      <p className="Home__sub">{TOOLS.length} browser-based tools for images, text, code and SEO. Everything runs on your own device — no uploads, no account, no watermark, no limits.</p>
 
       <div className="Home__bookmark-wrap">
         <button className="Home__bookmark-btn" onClick={handleBookmark} aria-label="Bookmark this page">
@@ -310,7 +306,7 @@ export default function Home() {
 
         <h3 className="Home__why-heading">No account, no friction</h3>
         <p className="Home__section-text">
-          There is no registration, no email confirmation, no free tier with a file size cap, and no watermarks. Open the tool, use it, and leave. Every tool on this page works the same way on your first visit and on every visit after — being signed in changes nothing about them, because none of them ever sends your files anywhere.
+          There is no registration, no email confirmation, no free tier with a file size cap, and no watermarks. Open the tool, use it, and leave. Every tool on this page works the same way on your first visit and on every visit after — there is no account to sign in to, and none of the tools ever sends your files anywhere.
         </p>
 
         <h3 className="Home__why-heading">Works offline after first load</h3>

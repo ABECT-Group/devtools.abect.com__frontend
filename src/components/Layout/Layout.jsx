@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import AuthModal from '../AuthModal/AuthModal'
 import CookieConsent from '../CookieConsent/CookieConsent'
 import Header from '../Header/Header'
 import JsonLd from '../JsonLd/JsonLd'
@@ -113,7 +112,6 @@ export default function Layout() {
         <Outlet />
       </div>
       <CookieConsent />
-      <AuthModal />
     </div>
   )
 }

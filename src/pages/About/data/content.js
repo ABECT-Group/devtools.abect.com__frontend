@@ -41,12 +41,12 @@ export const PRINCIPLES = [
     desc: 'User data is processed locally whenever possible. Files never leave your device.',
   },
   {
-    title: 'No mandatory backend',
-    desc: 'All core tools work offline and in-browser. A backend may appear for optional advanced features — never for the basics.',
+    title: 'No backend',
+    desc: 'Every tool runs in the browser and keeps working offline once the page has loaded. There is no server behind them to go down, slow down or start charging.',
   },
   {
     title: 'No registration required',
-    desc: 'Open a tool, use it, done. An account system may come later for optional features — using the tools will never require it.',
+    desc: 'Open a tool, use it, done. There are no accounts on this site — nothing to sign up for, nothing to log in to.',
   },
   {
     title: 'No ads, no tracking by default',
@@ -57,8 +57,8 @@ export const PRINCIPLES = [
     desc: 'Tools do exactly what they claim — no surprises, no hidden operations.',
   },
   {
-    title: 'Specialized AI for narrow tasks',
-    desc: 'General-purpose AI hallucinates on structured tasks — wrong schema properties, missing required fields, invalid formats. Our AI tools use constrained system prompts engineered for a specific task so the output is valid on the first try. Core browser tools remain free and account-free forever.',
+    title: 'Deterministic output',
+    desc: 'The same input gives the same output, every time. A converter applies one rule to every row, pixel and tag — nothing is guessed, paraphrased or silently dropped. When a task needs judgement rather than a rule, an AI coding agent is the better fit, and the pages say so.',
   },
 ]
 
@@ -73,7 +73,7 @@ export const PROFILES = [
 export const FAQ = [
   {
     question: 'Is Abect Dev Tools completely free?',
-    answer: 'All browser-based tools — image converters, compressors, text converters, schema form generators — are completely free with no limits, no paywalls, and no watermarks. AI-powered tools require a free account and use a token-based model: the free plan gives 100,000 tokens per month at no cost, which covers hundreds of schema generations. No credit card required.',
+    answer: 'Yes. Every tool — image converters, compressors, text and code converters, schema and meta tag generators, QR codes — is completely free, with no limits, no paywalls, no watermarks and no account.',
   },
   {
     question: 'Do my files get uploaded to any server?',
@@ -97,15 +97,15 @@ export const FAQ = [
   },
   {
     question: 'Will the browser tools ever require an account or start charging?',
-    answer: 'No. Every browser-based tool is free, account-free, and stays that way — there is no server cost behind them to recover, because they run on your own device. The Lora AI assistant is a separate product with its own economics: it calls a paid AI API, so it needs an account and a token allowance. That distinction is deliberate and permanent, not a step towards putting the converters behind a login.',
+    answer: 'No. Every tool is free, account-free, and stays that way — there is no server cost behind them to recover, because they run on your own device. The only feature that ever needed an account was Lora, an AI assistant that called a paid AI API; it was retired on December 1, 2026, and the browser tools were never affected by it.',
   },
   {
     question: 'Why are the pages so fast even though this is a React site?',
     answer: 'Every page is prerendered to static HTML at build time. The server sends a fully formed document with all the text, headings and structured data already in it, so the browser paints immediately and search engines index the content without executing any JavaScript. React then hydrates on top to make the tool interactive. There is no server rendering at request time and no database query in the critical path.',
   },
   {
-    question: 'What happens to my data if I use Lora, the AI assistant?',
-    answer: 'Lora is the only part of the site that sends anything to a server. Your messages and conversation history go to the DeepSeek API to generate a reply, and are stored in our database linked to your account so you can return to the conversation. They are never used for training or advertising. You can delete individual conversations, or delete your account to remove everything permanently. The full detail is in the Privacy Policy.',
+    question: 'Why is there no AI assistant on the site any more?',
+    answer: 'There was one — Lora, a chat assistant for schema markup — from June to December 2026. It was retired on December 1, 2026 to keep the site focused on what it does best: free tools that run entirely in your browser. Accounts created for Lora are closed, and their stored data will be permanently deleted when its server is shut down; the Privacy Policy has the details. When an AI coding agent is the better choice and when a browser tool wins is covered on the Tools vs AI page.',
   },
   {
     question: 'Can I use the generated files commercially?',

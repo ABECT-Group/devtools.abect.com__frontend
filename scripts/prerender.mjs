@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { prerenderRoutes, sitemapRoutes } from '../src/prerender-routes.js'
 import { TOOLS } from '../src/config/tools.js'
 import {
-  LLMS_TITLE, LLMS_SUMMARY, LLMS_SECTIONS, LLMS_AI_SECTION, LLMS_PAGES, LLMS_OUTRO,
+  LLMS_TITLE, LLMS_SUMMARY, LLMS_SECTIONS, LLMS_PAGES, LLMS_OUTRO,
 } from '../src/config/llms.js'
 
 const SITE_ORIGIN = 'https://devtools.abect.com'
@@ -62,7 +62,7 @@ await writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml)
 const toolLine = ({ name, route, description }) =>
   `- [${name}](${new URL(route, SITE_ORIGIN).href}): ${description}`
 
-const listedCategories = new Set([...LLMS_SECTIONS, LLMS_AI_SECTION].map(s => s.category))
+const listedCategories = new Set(LLMS_SECTIONS.map(s => s.category))
 const unlisted = TOOLS.filter(tool => !listedCategories.has(tool.category))
 if (unlisted.length > 0) {
   throw new Error(
@@ -95,12 +95,6 @@ const llmsTxt = [
   'No account, no upload, no watermark, no usage limit. All processing happens in the browser via the Canvas API, File API and Blob URL API.',
   '',
   ...LLMS_SECTIONS.map(renderSection).filter(Boolean),
-  `## ${LLMS_AI_SECTION.heading}`,
-  '',
-  LLMS_AI_SECTION.note,
-  '',
-  ...TOOLS.filter(tool => tool.category === LLMS_AI_SECTION.category).map(toolLine),
-  '',
   '## Site pages',
   '',
   ...LLMS_PAGES.map(toolLine),

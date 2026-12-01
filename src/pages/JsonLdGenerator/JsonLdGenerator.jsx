@@ -120,7 +120,6 @@ export default function JsonLdGenerator() {
               scriptTag={scriptTag}
               onReset={handleReset}
               validation={validation}
-              aiHint={activeType === 'product'}
             />
           </div>
         </div>

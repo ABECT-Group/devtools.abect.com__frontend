@@ -61,109 +61,6 @@
     margin-left: 4px;
   }
 
-  &__signin {
-    font-size: 0.8125rem;
-    padding: 6px 16px;
-    border: 1px solid var(--border-blue);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    background: transparent;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-
-    &:hover {
-      color: var(--text-primary);
-      border-color: var(--accent);
-    }
-  }
-
-  &__user {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    text-decoration: none;
-    padding: 4px 6px 4px 4px;
-    border-radius: var(--radius-sm);
-    transition: background 0.1s;
-
-    &:hover {
-      background: var(--bg-hover);
-    }
-  }
-
-  &__user-email {
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    white-space: nowrap;
-    padding: 0 0 2px 0;
-  }
-
-  &__avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--bg-card);
-    border: 1px solid var(--border-blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    overflow: hidden;
-
-    &-initials {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1;
-    }
-
-    &-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    &--skeleton {
-      background: var(--bg-hover);
-      border-color: transparent;
-      animation: header-skeleton-pulse 1.5s ease-in-out infinite;
-    }
-  }
-
-  @keyframes header-skeleton-pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.45; }
-  }
-
-  // gap: 10px mirrors Header__right gap
-  &__user-skeleton {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 6px 4px 4px;
-  }
-
-  // Mirrors TokenBadge: padding 5px 11px, border-radius 20px, font 0.8125rem line-height 1
-  &__token-skeleton {
-    width: 52px;
-    height: 25px;
-    border-radius: 20px;
-    background: var(--bg-hover);
-    border: 1px solid var(--border-base);
-    animation: header-skeleton-pulse 1.5s ease-in-out infinite;
-  }
-
-  // Mirrors Header__user: email text (0.8125rem) + gap 9px before avatar
-  &__user-skeleton-text {
-    width: 70px;
-    height: 12px;
-    border-radius: 4px;
-    background: var(--bg-hover);
-    animation: header-skeleton-pulse 1.5s ease-in-out infinite;
-  }
-
   &__burger {
     display: none;
     width: 34px;
@@ -211,20 +108,8 @@
       display: none;
     }
 
-    &__signin {
-      display: none;
-    }
-
-    &__user {
-      display: none;
-    }
-
     &__right {
       margin-left: auto;
-    }
-
-    &__token-wrap {
-      display: none;
     }
 
     &__burger {

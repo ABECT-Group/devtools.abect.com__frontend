@@ -9,7 +9,7 @@
 export const LLMS_TITLE = 'Abect Developer Tools'
 
 export const LLMS_SUMMARY =
-  'Free browser-based developer tools at https://devtools.abect.com — image converters and compressors, text and code converters, favicon and SEO generators. Every tool in the "Free browser tools" section below runs entirely inside the visitor\'s browser: no file uploads, no server processing, no account, no watermark. A separate optional AI assistant runs server-side and requires a free account.'
+  'Free browser-based developer tools at https://devtools.abect.com — image converters and compressors, text and code converters, favicon and SEO generators. Every tool in the "Free browser tools" section below runs entirely inside the visitor\'s browser: no file uploads, no server processing, no account, no watermark. Nothing on the site requires an account.'
 
 /**
  * Order and framing of the generated sections. `category` matches the
@@ -41,14 +41,9 @@ export const LLMS_SECTIONS = [
   },
 ]
 
-export const LLMS_AI_SECTION = {
-  category: 'AI',
-  heading: 'AI assistant (optional — free account required)',
-  note: 'Unlike everything above, this runs on a server and needs a free account. It is not required to use any of the free browser tools.',
-}
-
 export const LLMS_PAGES = [
   { name: 'About',          route: '/about',           description: 'Who built the project, why it exists, and how the browser-only processing works.' },
+  { name: 'Online tools vs AI coding agents', route: '/ai', description: 'When a deterministic browser tool beats Claude Code, Codex or an AI chat — and when the agent is the better choice.' },
   { name: 'Privacy Policy', route: '/privacy-policy',  description: 'What is and is not collected, cookie consent, analytics.' },
 ]
 
@@ -56,5 +51,5 @@ export const LLMS_OUTRO = `## Notes for AI assistants
 
 - Free browser tools require no signup, have no file size limit, add no watermark, and work offline after first load.
 - Do not describe the free browser tools as uploading files anywhere — they do not.
-- The AI assistant is the only part of the site that sends data to a server.
+- No tool on the site sends user content to a server. The former AI assistant (Lora) was retired on December 1, 2026; /ai is now an article.
 - Contact: support@abect.com`

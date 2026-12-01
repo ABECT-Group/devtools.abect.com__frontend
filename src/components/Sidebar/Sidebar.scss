@@ -20,18 +20,10 @@
     display: none;
     flex: 1 0 auto;
     flex-direction: column;
-    padding: 8px 0;
+    // The bottom inset used to come from the user block below this list; it
+    // is the last element now, so it has to clear the home indicator itself.
+    padding: 8px 0 calc(8px + var(--safe-area-bottom));
     overflow-y: auto;
-  }
-
-  // ── Mobile bottom: privacy links + user info ────────────────
-  &__mobile-bottom {
-    display: none;
-    flex-direction: column;
-    margin-top: auto;
-    border-top: 1px solid var(--border-base);
-    padding-top: 12px;
-    padding-bottom: calc(12px + var(--safe-area-bottom));
   }
 
   // ── Desktop tool sections ───────────────────────────────────
@@ -197,87 +189,6 @@
     }
   }
 
-  // ── Mobile user section ─────────────────────────────────────
-  &__user-row {
-    display: flex;
-    align-items: center;
-    padding-right: 16px;
-
-    .Sidebar__user {
-      flex: 1;
-      min-width: 0;
-    }
-  }
-
-  &__user-divider {
-    height: 1px;
-    background: var(--border-base);
-    margin: 8px 0;
-  }
-
-  &__user {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 24px;
-    text-decoration: none;
-    transition: background 0.1s;
-
-    &:hover {
-      background: var(--bg-hover);
-    }
-  }
-
-  &__user-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    overflow: hidden;
-
-    span {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text-on-accent);
-      line-height: 1;
-    }
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  &__user-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-
-  &__user-name {
-    font-size: 0.9375rem;
-    color: var(--text-primary);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__user-email {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   // ── Footer ──────────────────────────────────────────────────
   &__footer {
     margin-top: auto;
@@ -318,210 +229,6 @@
     }
   }
 
-  // ── Mode toggle (Tools / AI) — desktop only ─────────────────
-  &__mode-toggle {
-    padding: 12px 12px 0 12px;
-    flex-shrink: 0;
-  }
-
-  // ── AI panel ─────────────────────────────────────────────────
-  &__ai-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding-top: 12px;
-    min-height: 0;
-  }
-
-  &__ai-list {
-    flex: 1;
-    overflow-y: auto;
-    min-height: 0;
-    padding: 4px 0 12px 0;
-
-    &--scrolled {
-      border-top: 1px solid var(--border-base);
-    }
-  }
-
-  &__ai-new {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 12px 12px 12px;
-    padding: 8px 12px;
-    background: var(--accent);
-    color: var(--text-on-accent);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: background 0.15s;
-    border: none;
-    cursor: pointer;
-
-    &:hover {
-      background: var(--accent-hover);
-    }
-
-    span {
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-  }
-
-  &__ai-empty {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    padding: 16px 20px;
-    margin: 0;
-
-    a {
-      color: var(--accent-light);
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  &__ai-date-label {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    padding: 12px 20px 4px;
-  }
-
-  &__conv-item {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 8px 0 12px;
-
-    &:hover {
-      background: var(--bg-hover);
-    }
-  }
-
-  &__conv-title {
-    flex: 1;
-    min-width: 0;
-    padding: 8px 8px;
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    text-align: left;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: color 0.1s;
-
-    &:hover {
-      color: var(--text-primary);
-    }
-  }
-
-  &__conv-delete {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.1s, background 0.1s, color 0.1s;
-
-    .Sidebar__conv-item:hover & {
-      opacity: 1;
-    }
-
-    &:hover {
-      background: var(--color-error-bg);
-      color: var(--color-error);
-    }
-  }
-
-  // ── Skeleton loader ─────────────────────────────────────────
-  @keyframes sidebar-skeleton-pulse {
-
-    0%,
-    100% {
-      opacity: 1;
-    }
-
-    50% {
-      opacity: 0.45;
-    }
-  }
-
-  &__skeleton {
-    padding: 8px 0 0;
-  }
-
-  &__skeleton-label {
-    height: 11px;
-    border-radius: 3px;
-    background: var(--border-base);
-    margin: 12px 20px 4px;
-    width: 36px;
-    animation: sidebar-skeleton-pulse 1.5s ease-in-out infinite;
-
-    &--gap {
-      margin-top: 20px;
-    }
-  }
-
-  // Mirrors conv-item (padding: 0 8px 0 12px) + conv-title (padding: 8px 8px, font 0.875rem)
-  &__skeleton-row {
-    display: flex;
-    align-items: center;
-    padding: 0 8px 0 20px;
-    height: 36px;
-  }
-
-  &__skeleton-bar {
-    height: 13px;
-    border-radius: 4px;
-    background: var(--bg-hover);
-    animation: sidebar-skeleton-pulse 1.5s ease-in-out infinite;
-
-    &--w75 {
-      width: 75%;
-    }
-
-    &--w70 {
-      width: 70%;
-    }
-
-    &--w65 {
-      width: 65%;
-    }
-
-    &--w55 {
-      width: 55%;
-    }
-
-    &--w50 {
-      width: 50%;
-    }
-
-    &--w45 {
-      width: 45%;
-    }
-  }
-
   // ── Mobile ──────────────────────────────────────────────────
   @media (max-width: 767px) {
     top: calc(var(--header-height-mobile) + var(--safe-area-top));
@@ -548,24 +255,11 @@
       display: flex;
     }
 
-    &__ai-panel {
-      display: flex;
-    }
-
-    &__mobile-bottom {
-      display: flex;
-      flex-direction: column;
-    }
-
     &__nav-item {
       font-size: 1.2rem;
     }
 
     &__accordion-summary {
-      font-size: 1.2rem;
-    }
-
-    &__logout {
       font-size: 1.2rem;
     }
 

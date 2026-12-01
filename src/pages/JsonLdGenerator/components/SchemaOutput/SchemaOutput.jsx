@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './SchemaOutput.scss'
 
-export default function SchemaOutput({ scriptTag, onReset, validation, aiHint }) {
+export default function SchemaOutput({ scriptTag, onReset, validation }) {
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
@@ -101,12 +101,6 @@ export default function SchemaOutput({ scriptTag, onReset, validation, aiHint })
           Reset form
         </button>
       </div>
-
-      {aiHint && (
-        <a href="/ai" className="SchemaOutput__ai-hint">
-          Need AI-generated schema? <span className="SchemaOutput__ai-hint-cta">Try Lora →</span>
-        </a>
-      )}
     </div>
   )
 }
